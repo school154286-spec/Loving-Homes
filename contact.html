@@ -1,0 +1,324 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loving Home - التواصل</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* تنسيق رسائل الخطأ */
+        .error-message {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+            font-weight: 600;
+            background: rgba(220, 53, 69, 0.1);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            border-right: 3px solid #dc3545;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .form-group input.error {
+            border-color: #dc3545;
+            background-color: rgba(220, 53, 69, 0.05);
+        }
+        
+        .form-group input.valid {
+            border-color: #28a745;
+        }
+        
+        .btn-shine:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-shine:disabled:hover {
+            transform: none;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-shine:disabled::before {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="animated-bg"></div>
+
+    <nav class="navbar glassmorphic">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Loving Home">
+            </div>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="rooms.html">انواع الغرف</a></li>
+                <li><a href="services.html">خدماتنا</a></li>
+                <li><a href="packages.html">الحزم</a></li>
+                <li><a href="medical.html">الرعاية الطبية</a></li>
+                <li><a href="contact.html" class="active">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header glass-card">
+        <div class="container">
+            <h1>معلومات التواصل</h1>
+        </div>
+    </section>
+
+    <!-- معلومات التواصل حسب التصميم -->
+    <section class="contact-info-section">
+        <div class="container">
+            <div class="contact-cards">
+                <div class="contact-card glass-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>البريد الإلكتروني</h3>
+                    <p>lovinghome@gmail.com</p>
+                </div>
+                <div class="contact-card glass-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>الهاتف</h3>
+                    <p>+966 50 00 0000</p>
+                </div>
+                <div class="contact-card glass-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>العنوان</h3>
+                    <p>هونج كونج</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نموذج التواصل مع التحقق -->
+    <section class="contact-form-section">
+        <div class="container">
+            <div class="form-wrapper glass-card">
+                <h2>تواصل معنا</h2>
+                <p>تطوير هذا النوع على جميع استفساراتكم حول إقامة أبحاثكم. نسعد دائماً بسماع آرائكم ومراجعكم.</p>
+                
+                <form class="contact-form" id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="fullName" placeholder="أدخل اسمك هنا">
+                        <div class="error-message" id="nameError">✗ الاسم يجب أن يحتوي على أحرف فقط (بدون أرقام أو رموز)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="email" placeholder="example@email.com">
+                        <div class="error-message" id="emailError">✗ البريد الإلكتروني غير صحيح (يجب أن يحتوي على @ و .com)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>اختر نوع الحزمة:</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="package" checked> مميزة
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="package"> كلاسيكية
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="package"> يومية
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-shine" id="submitBtn">إرسال</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- صورة الموقع -->
+    <section class="locations-section">
+        <div class="container">
+            <h2 class="section-title">موقعنا على الخريطة</h2>
+            <div class="location-card glass-card" style="padding: 2rem; text-align: center;">
+                <img src="images/dog_home_screen.png" alt="موقع Loving Home" style="max-width: 100%; border-radius: 30px; margin-bottom: 1rem;">
+                <p>هونج كونج (يوجد افرع اخرى)</p>
+                <button class="btn-map">عرض الخريطة التفاعلية</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Loving Home - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    
+    <!-- إضافة كود التحقق -->
+    <script>
+        (function() {
+            const form = document.getElementById('contactForm');
+            const nameInput = document.getElementById('fullName');
+            const emailInput = document.getElementById('email');
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // دالة التحقق من الاسم (فقط حروف ومسافات)
+            function validateName(name) {
+                const nameRegex = /^[\u0600-\u06FF\s]+$/; // يسمح فقط بالحروف العربية والمسافات
+                return nameRegex.test(name);
+            }
+            
+            // دالة التحقق من الإيميل (يحتوي على @ و .com أو نطاق صحيح)
+            function validateEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // صيغة بسيطة: example@domain.com
+                return emailRegex.test(email);
+            }
+            
+            // دالة تحديث حالة الزر
+            function updateButtonState() {
+                const isNameValid = nameInput.value.trim() !== '' && validateName(nameInput.value.trim());
+                const isEmailValid = emailInput.value.trim() !== '' && validateEmail(emailInput.value.trim());
+                
+                if (isNameValid && isEmailValid) {
+                    submitBtn.disabled = false;
+                } else {
+                    submitBtn.disabled = true;
+                }
+            }
+            
+            // التحقق من الاسم عند الكتابة
+            nameInput.addEventListener('input', function() {
+                const nameValue = this.value.trim();
+                
+                if (nameValue === '') {
+                    // الحقل فارغ
+                    this.classList.add('error');
+                    this.classList.remove('valid');
+                    nameError.classList.add('show');
+                    nameError.textContent = '✗ هذا الحقل مطلوب';
+                } else if (!validateName(nameValue)) {
+                    // يحتوي على أرقام أو رموز
+                    this.classList.add('error');
+                    this.classList.remove('valid');
+                    nameError.classList.add('show');
+                    nameError.textContent = '✗ الاسم يجب أن يحتوي على أحرف فقط (بدون أرقام أو رموز)';
+                } else {
+                    // صحيح
+                    this.classList.remove('error');
+                    this.classList.add('valid');
+                    nameError.classList.remove('show');
+                }
+                
+                updateButtonState();
+            });
+            
+            // التحقق من الإيميل عند الكتابة
+            emailInput.addEventListener('input', function() {
+                const emailValue = this.value.trim();
+                
+                if (emailValue === '') {
+                    // الحقل فارغ
+                    this.classList.add('error');
+                    this.classList.remove('valid');
+                    emailError.classList.add('show');
+                    emailError.textContent = '✗ هذا الحقل مطلوب';
+                } else if (!validateEmail(emailValue)) {
+                    // إيميل غير صحيح
+                    this.classList.add('error');
+                    this.classList.remove('valid');
+                    emailError.classList.add('show');
+                    emailError.textContent = '✗ البريد الإلكتروني غير صحيح (يجب أن يحتوي على @ و .com)';
+                } else {
+                    // صحيح
+                    this.classList.remove('error');
+                    this.classList.add('valid');
+                    emailError.classList.remove('show');
+                }
+                
+                updateButtonState();
+            });
+            
+            // منع إدخال الأرقام في حقل الاسم
+            nameInput.addEventListener('keydown', function(e) {
+                // السماح بالمسافة Backspace وحذف والأسهم
+                const allowedKeys = [' ', 'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Tab'];
+                
+                if (allowedKeys.includes(e.key)) {
+                    return; // السماح
+                }
+                
+                // منع الأرقام (0-9)
+                if (e.key >= '0' && e.key <= '9') {
+                    e.preventDefault();
+                    nameError.classList.add('show');
+                    nameError.textContent = '✗ لا يمكن إدخال أرقام في حقل الاسم';
+                    
+                    // إخفاء الرسالة بعد 3 ثواني
+                    setTimeout(() => {
+                        if (validateName(nameInput.value.trim())) {
+                            nameError.classList.remove('show');
+                        }
+                    }, 3000);
+                }
+                
+                // منع الرموز الخاصة
+                const specialChars = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]+/;
+                if (specialChars.test(e.key)) {
+                    e.preventDefault();
+                    nameError.classList.add('show');
+                    nameError.textContent = '✗ لا يمكن إدخال رموز في حقل الاسم';
+                    
+                    setTimeout(() => {
+                        if (validateName(nameInput.value.trim())) {
+                            nameError.classList.remove('show');
+                        }
+                    }, 3000);
+                }
+            });
+            
+            // عند تقديم النموذج
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const nameValue = nameInput.value.trim();
+                const emailValue = emailInput.value.trim();
+                
+                const isNameValid = validateName(nameValue);
+                const isEmailValid = validateEmail(emailValue);
+                
+                if (isNameValid && isEmailValid) {
+                    // كل شيء صحيح - يمكن إرسال النموذج
+                    alert('✅ تم إرسال النموذج بنجاح! سنتواصل معك قريباً.');
+                    form.reset();
+                    
+                    // إعادة تعيين الحقول
+                    nameInput.classList.remove('valid', 'error');
+                    emailInput.classList.remove('valid', 'error');
+                    nameError.classList.remove('show');
+                    emailError.classList.remove('show');
+                    submitBtn.disabled = true;
+                } else {
+                    alert('❌ الرجاء تصحيح الأخطاء في النموذج قبل الإرسال');
+                }
+            });
+            
+            // تعطيل الزر في البداية
+            submitBtn.disabled = true;
+            
+            // التحقق الأولي عند تحميل الصفحة
+            updateButtonState();
+        })();
+    </script>
+</body>
+</html>
